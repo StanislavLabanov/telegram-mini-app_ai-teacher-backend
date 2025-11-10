@@ -1,0 +1,16 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../src/infra/db/prisma/mongo-client"
+}
+
+datasource mongo {
+  provider = "mongodb"
+  url      = env("MONGODB_URL")
+}
+
+model Test {
+  id        String   @id @default(auto()) @map("_id") @mongo.ObjectId
+  name      String
+  score     Int
+  createdAt DateTime @default(now())
+}
